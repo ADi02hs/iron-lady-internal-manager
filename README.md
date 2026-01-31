@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Iron Lady Internal Enrollment Manager
 
-## Getting Started
+## Problem Solved
+Iron Lady receives a high volume of learner applications for various programs. Manually tracking these applications in spreadsheets or emails is inefficient, error-prone, and makes it difficult to prioritize high-quality leads. 
 
-First, run the development server:
+This tool provides a centralized, automated dashboard for the internal team to manage the end-to-end application lifecycle, from initial submission to enrollment.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## How it helps Iron Lady internal workflow
+- **Efficiency**: Reduces manual data entry and provides a clear overview of all applicants.
+- **Prioritization**: Automatically scores leads based on their experience and goals, allowing the enrollment team to focus on "High Potential" candidates first.
+- **Workflow Tracking**: Clearly visible status badges (New, Contacted, Enrolled, Rejected) help the team track where each applicant is in the pipeline.
+- **Centralized Data**: All applications are stored locally (via localStorage), ensuring an easy-to-use experience without complex database overhead for internal demos.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## CRUD Features
+- **Create**: Add new learner applications with details like Name, Email, Program Interest, Experience Level, and Primary Goal.
+- **Read**: View all applications in a clean, sortable table format. Detailed view available by clicking any row.
+- **Update**: Edit existing application details and update their enrollment status.
+- **Delete**: Remove applications from the system with a confirmation prompt.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where AI is used
+The tool includes a simulated AI logic in `lib/ai-lead-scoring.ts`. When an application is created or updated, the system:
+1. **Generates a Lead Score (0–100)**: Analyzes the combination of experience level, program interest, and the depth of the learner's primary goal.
+2. **Assigns a Priority Tag**: Based on the lead score, applicants are categorized as *High Potential*, *Medium*, or *Low* priority.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+*Example logic: A 'Senior' applicant interested in 'Leadership' with a well-defined goal will receive a significantly higher score than a 'Student' with a vague goal.*
 
-## Learn More
+## How to run the project
 
-To learn more about Next.js, take a look at the following resources:
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Open the app**:
+   Navigate to [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Tech Stack
+- **Next.js**: Framework for the dashboard.
+- **TypeScript**: Ensuring type safety across the application.
+- **Vanilla CSS Modules**: Custom, professional UI without external libraries.
+- **React State / LocalStorage**: For data management and persistence.
